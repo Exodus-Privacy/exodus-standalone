@@ -1,6 +1,21 @@
 import unittest
+from unittest.mock import Mock
 
-from exodus_analyze import get_ignore_list
+from exodus_analyze import AnalysisHelper, get_ignore_list
+
+
+class TestPermissions(unittest.TestCase):
+
+    def test_orders_permissions_without_changing_the_source_list(self):
+        analysis = AnalysisHelper()
+        analysis.apk = Mock()
+        original = ['example.ZOOM', 'android.permission.CAMERA', 'example.ACCESS']
+        analysis.apk.get_permissions.return_value = original.copy()
+
+        self.assertEqual(analysis.get_permissions(), [
+            'android.permission.CAMERA', 'example.ACCESS', 'example.ZOOM',
+        ])
+        self.assertEqual(analysis.apk.get_permissions.return_value, original)
 
 
 class TestGetIgnoreList(unittest.TestCase):

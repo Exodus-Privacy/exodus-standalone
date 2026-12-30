@@ -9,6 +9,10 @@ from exodus_core.analysis.static_analysis import StaticAnalysis
 
 
 class AnalysisHelper(StaticAnalysis):
+    def get_permissions(self):
+        # Keep the text and JSON reports stable across runs.
+        return sorted(super().get_permissions())
+
     def create_json_report(self):
         return {
             'application': {
